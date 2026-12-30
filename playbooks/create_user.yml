@@ -1,0 +1,35 @@
+---
+- name: Linux User Management
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Create developers group
+      ansible.builtin.group:
+        name: developers
+        state: present
+
+    - name: Create Narendra user
+      ansible.builtin.user:
+        name: narendra
+        groups: developers
+        append: yes
+        shell: /bin/bash
+        state: present
+
+    - name: Create Rahul user
+      ansible.builtin.user:
+        name: rahul
+        groups: developers
+        append: yes
+        shell: /bin/bash
+        state: present
+
+    - name: Create Yuvaraj user
+      ansible.builtin.user:
+        name: yuvaraj
+        groups: developers
+        append: yes
+        shell: /bin/bash
+        state: present
