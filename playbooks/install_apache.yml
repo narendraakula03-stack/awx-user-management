@@ -1,0 +1,26 @@
+---
+- name: Install and configure Apache
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Install Apache package
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: Start and enable Apache server
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: Check Apache service status
+      ansible.builtin.command:
+        cmd: systemctl is-active httpd
+      register: apache_status
+      changed_when: false
+
+    - name: Display Apache status
+      ansible.builtin.debug:
+        msg: "Apache status is {{ apache_status.stdout }}"
